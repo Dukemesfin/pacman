@@ -1,31 +1,25 @@
 import javax.swing.JFrame;
 
-public class App{
+public class App {
+    public static void main(String[] args) throws Exception {
+        int rowCount = 21;
+        int columnCount = 19;
+        int tileSize = 32;
+        int boardWidth = columnCount * tileSize;
+        int boardHeight = rowCount * tileSize;
 
-public static void main (String [] args){
-    int rowCount = 21;
-    int columnCount = 19;
-    int tileSize = 32;
-    int boardWidth = columnCount * tileSize;
-    int boardHight = rowCount * tileSize;
+        JFrame frame = new JFrame("Pac Man");
+        // frame.setVisible(true);
+        frame.setSize(boardWidth, boardHeight);
+        frame.setLocationRelativeTo(null);
+        frame.setResizable(false);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        pacman pacmanGame = new pacman();
+        frame.add(pacmanGame);
+        frame.pack();
+        pacmanGame.requestFocus();
+        frame.setVisible(true);
 
-    JFrame frame = new JFrame("Pac Man");
-    frame.setVisible(true);
-    frame.setSize(boardWidth,boardHight);
-    frame.setLocationRelativeTo(null);
-    frame.setResizable(false);
-    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-    pacman pacmanGame = new pacman();
-    frame.add(pacmanGame);
-    frame.pack();
-    pacmanGame.requestFocus();
-    frame.setVisible(true);
-
-
-
-}
-
-
+    }
 }
